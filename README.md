@@ -9,7 +9,7 @@ Browser-native Open Agentic Web (MVP Profile 0.3) verification desk combining:
 
 ## Network URL
 
-`https://zuhalsicim.github.io/proofgate-desk/proofgate_desk`
+`https://zuhalsicimkaradavut.com/proofgate-desk/proofgate_desk`
 
 ## Run & Test Locally
 
