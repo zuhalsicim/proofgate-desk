@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProofGate Desk | Formal SQL and Float32 Verification Node</title>
+  <meta name="description" content="Open Agentic Web verification desk pairing machine-checked Lean 4 SQL three-valued logic theorems with IEEE-754 float32 mantissa extinction audits.">
+  <link rel="agent-manifest" href="./agent-manifest.json">
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./js/app.js"></script>
+  <script type="module" src="./site.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <p class="eyebrow">Open Agentic Web MVP 0.3 &middot; Zero-Key Workbench + BYOK Multi-Agent Runtime</p>
+      <h1 id="site-title">ProofGate Desk</h1>
+      <p id="scope-summary" class="lead">
+        Verify SQL three-valued logic rewrites against machine-checked Lean 4 theorems and audit IEEE-754 float32 mantissa extinction in your browser.
+        Callable by any Open Agentic Website through its read-only action bridge.
+      </p>
+      <div class="links">
+        <a id="lean-repo-link" href="https://github.com/zuhalsicim/sql-rewrite-scorecard/blob/main/SqlScorecard/Rules.lean" target="_blank" rel="noopener">Lean 4 Theorems (Rules.lean)</a>
+        <a id="precision-repo-link" href="https://github.com/zuhalsicim/when-tests-pass" target="_blank" rel="noopener">Float32 Invariants Repo</a>
+        <a id="author-link" href="https://zuhalsicimkaradavut.com" target="_blank" rel="noopener">Zuhal Karadavut</a>
+        <a href="./agent-manifest.json">agent-manifest.json</a>
+        <a href="./proofgate_desk.network.json">proofgate_desk.network.json</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card" aria-labelledby="sql-heading">
+        <h2 id="sql-heading">1. SQL Three-Valued Logic Verifier (Lean 4)</h2>
+        <p class="muted">Code decides SOUND or UNSOUND via Kleene three-valued logic and cites the matching machine-checked Lean 4 theorem.</p>
+        <div class="field">
+          <label for="sql-rule">Rewrite rule</label>
+          <select id="sql-rule"></select>
+        </div>
+        <div class="checks">
+          <label><input id="sql-outer-null" type="checkbox" checked> Outer / left column nullable</label>
+          <label><input id="sql-inner-null" type="checkbox" checked> Subquery / right column nullable</label>
+          <label><input id="sql-outer-guarded" type="checkbox"> Django guard: <code>NOT (x IN (...) AND x IS NOT NULL)</code></label>
+          <label><input id="sql-check-not-null" type="checkbox"> PostgreSQL <code>CHECK (col IS NOT NULL)</code> only</label>
+        </div>
+        <div class="btn-row">
+          <button id="btn-run-sql" type="button" class="btn-primary">Run SQL Audit</button>
+          <button id="btn-stage-sql" type="button" class="btn-secondary">Stage to Dossier</button>
+        </div>
+        <pre id="sql-output" class="output" aria-live="polite"></pre>
+      </section>
+
+      <section class="card" aria-labelledby="f32-heading">
+        <h2 id="f32-heading">2. IEEE-754 Float32 Mantissa Extinction Auditor</h2>
+        <p class="muted">Inspect exact binary32 bit loss when adding a small scientific update <code>delta</code> to a large offset <code>base</code>.</p>
+        <div class="field">
+          <label for="f32-preset">Scientific preset</label>
+          <select id="f32-preset"></select>
+        </div>
+        <div class="row-2">
+          <div class="field">
+            <label for="f32-base">Base offset</label>
+            <input id="f32-base" type="number" step="any" value="288.15">
+          </div>
+          <div class="field">
+            <label for="f32-delta">Update delta</label>
+            <input id="f32-delta" type="number" step="any" value="0.00001">
+          </div>
+        </div>
+        <div class="btn-row">
+          <button id="btn-run-f32" type="button" class="btn-primary">Run Float32 Audit</button>
+          <button id="btn-stage-f32" type="button" class="btn-secondary">Stage to Dossier</button>
+        </div>
+        <div class="bit-legend">
+          <span><i class="dot dot-sign"></i> Sign (1)</span>
+          <span><i class="dot dot-exp"></i> Exponent (8)</span>
+          <span><i class="dot dot-man"></i> Surviving Mantissa</span>
+          <span><i class="dot dot-lost"></i> Extinguished Bits</span>
+        </div>
+        <div id="f32-bits" class="bit-strip" aria-label="IEEE-754 binary32 bit layout"></div>
+        <pre id="f32-output" class="output" aria-live="polite"></pre>
+      </section>
+    </div>
+
+    <section class="card dossier" aria-labelledby="dossier-heading">
+      <div class="dossier-head">
+        <h2 id="dossier-heading">3. Verification Dossier and SHA-256 Receipt Seal</h2>
+        <span id="dossier-version" class="badge">v0 (0 staged)</span>
+      </div>
+      <p class="muted">Stage findings above (reversible), then seal an immutable Web Crypto SHA-256 receipt (irreversible action guarded by version check and confirmation dialog).</p>
+      <ul id="dossier-list" class="dossier-list"></ul>
+      <p id="dossier-error" class="error" role="alert"></p>
+      <div class="row-2">
+        <div class="field">
+          <label for="reviewer-name">Reviewer name</label>
+          <input id="reviewer-name" type="text" maxlength="80" placeholder="e.g. Zuhal Karadavut">
+        </div>
+        <div class="field">
+          <label for="private-ticket">Private incident ticket (kept local in sly_data)</label>
+          <input id="private-ticket" type="text" maxlength="64" placeholder="Optional, never sent to AI models">
+        </div>
+      </div>
+      <div class="btn-row">
+        <button id="btn-seal-dossier" type="button" class="btn-primary">Seal SHA-256 Receipt</button>
+      </div>
+      <h3>Sealed Receipts</h3>
+      <pre id="sealed-receipts" class="output"></pre>
+    </section>
+
+    <section id="assistant" class="assistant card" aria-labelledby="assistant-heading">
+      <h2 id="assistant-heading">Ask ProofGate Desk</h2>
+      <p>Run the two-agent Neuro SAN network (<code>proofgate_coordinator</code> + <code>receipt_sealer</code>) in your browser using your own LLM API key.</p>
+      <p class="assistant-note">Your messages and the verification results read by the assistant go to the LLM provider you choose in AI model settings below. You confirm receipt sealing before it runs.</p>
+      <p id="assistant-status" role="status">Connecting the assistant... If this message stays, the assistant could not load. You can still use the deterministic workbench directly.</p>
+      <div id="agent-app">
+        <div data-ns-slot="header"></div>
+        <div class="assistant-panels">
+          <div data-ns-slot="chat"></div>
+          <div data-ns-slot="agents"></div>
+        </div>
+        <div data-ns-slot="settings"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Open source (Apache-2.0) &middot; Built for the Open Agentic Web Challenge &middot; Peer network URL: <code>https://zuhalsicim.github.io/proofgate-desk/proofgate_desk</code></p>
+  </footer>
+</body>
+</html>

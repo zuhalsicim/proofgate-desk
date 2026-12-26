@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "proofgate_desk",
+      "front_man": "proofgate_coordinator",
+      "aliases": [
+        "proofgate_desk",
+        "proofgate_coordinator"
+      ],
+      "url": "proofgate_desk"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}

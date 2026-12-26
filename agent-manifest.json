@@ -1,0 +1,83 @@
+{
+  "brand": "ProofGate Desk Assistant",
+  "networks": [
+    {
+      "name": "proofgate_desk",
+      "front_man": "proofgate_coordinator",
+      "hocon": "./proofgate_desk.network.json",
+      "description": "Deterministic SQL three-valued logic (Lean 4) and IEEE-754 float32 precision verifier running in your browser.",
+      "tags": [
+        "agentified-website",
+        "formal-verification",
+        "sql",
+        "lean4",
+        "numerical-precision"
+      ],
+      "sample_queries": [
+        "Is rewriting NOT IN to NOT EXISTS safe when the subquery column can be NULL, and which Lean 4 theorem covers it?",
+        "Check float32 mantissa loss when adding 0.00001 K to 288.15 K and stage the finding into my dossier.",
+        "Seal my staged verification dossier as Zuhal.",
+        "Can you connect directly to my production PostgreSQL server and run migrations?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local verification actions only; read-only verification actions are shared with calling peer sites via the action bridge."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "proofgate_desk",
+    "front_man": "proofgate_coordinator",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#1d4ed8"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "proofgate_desk",
+        "front_man": "proofgate_coordinator",
+        "aliases": [
+          "proofgate_desk",
+          "proofgate_coordinator"
+        ],
+        "url": "proofgate_desk"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_desk_state",
+      "audit_sql_rewrite",
+      "audit_float32_step",
+      "stage_finding",
+      "seal_audit_receipt"
+    ]
+  }
+}
